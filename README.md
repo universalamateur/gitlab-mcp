@@ -2,7 +2,7 @@
 
 ![Project logo](./logo.png)
 
-This is Falko Sieverding’s contribution fork of [GitLab MCP](https://gitlab.com/fforster/gitlab-mcp), an MCP server for GitLab maintained by Florian Forster and contributors.
+I used this fork to contribute search, pipeline management and label management to [GitLab MCP](https://gitlab.com/fforster/gitlab-mcp), an open-source Model Context Protocol server maintained by Florian Forster and contributors.
 
 ## What I contributed
 
@@ -14,7 +14,7 @@ This is Falko Sieverding’s contribution fork of [GitLab MCP](https://gitlab.co
 
 This fork’s `main` branch includes search and pipeline management. For labels, use [upstream releases](https://gitlab.com/fforster/gitlab-mcp/-/releases) from v1.38.0 onwards.
 
-Follow the [upstream installation instructions](https://gitlab.com/fforster/gitlab-mcp/-/blob/main/README.md#installation) for the current server. To find or report a problem, open [Work items in the upstream project](https://gitlab.com/fforster/gitlab-mcp/-/work_items).
+To find or report a problem, open [Work items in the upstream project](https://gitlab.com/fforster/gitlab-mcp/-/work_items).
 
 > [!warning]
 > ⚠️ This is an unofficial project.
@@ -92,7 +92,7 @@ To use the GitLab MCP server with Claude Desktop, add the following to your Clau
 {
   "mcpServers": {
     "GitLab": {
-      "command": "/opt/homebrew/bin/gitlab-mcp",
+      "command": "/opt/homebrew/bin/gitlab-mcp"
     }
   }
 }
@@ -111,7 +111,7 @@ To use the GitLab MCP server with Claude Desktop, add the following to your Clau
         "--rm",
         "--pull=always",
         "-e", "GITLAB_TOKEN",
-        "registry.gitlab.com/fforster/gitlab-mcp:latest",
+        "registry.gitlab.com/fforster/gitlab-mcp:latest"
       ],
       "env": {
         "GITLAB_TOKEN": "your_gitlab_token"
@@ -120,9 +120,6 @@ To use the GitLab MCP server with Claude Desktop, add the following to your Clau
   }
 }
 ```
-
-> [!note]
-> Remove the `--base-url` argument to use the default `gitlab.com` instance.
 
 **Explanation:**
 
@@ -190,8 +187,10 @@ You can provide these environment variables in one of two ways:
 | `cancel_pipeline` | Cancel a running pipeline |
 | `complete_all_todo_items` | Marks all pending todo items for the current user as done |
 | `complete_todo_item` | Marks a single pending todo item as done |
+| `create_commit` | Create a commit that adds, updates, moves or deletes files |
 | `create_epic` | Creates a new GitLab epic |
 | `create_issue` | Creates a new GitLab issue |
+| `create_merge_request` | Open a merge request from an existing branch |
 | `create_pipeline` | Create a new pipeline for a branch or tag, optionally with variables |
 | `create_snippet` | Create a new snippet |
 | `delete_snippet` | Delete a snippet |
@@ -200,11 +199,13 @@ You can provide these environment variables in one of two ways:
 | `discussion_list` | Lists all discussions for a GitLab resource |
 | `discussion_modify_note` | Modifies an existing note in a discussion thread |
 | `discussion_new` | Creates a new discussion thread on a GitLab resource |
+| `discussion_new_with_position` | Start a discussion on a specific line in a merge request diff |
 | `discussion_resolve` | Resolves or unresolves a discussion thread in a merge request |
 | `download_job_artifacts_file` | Download a single artifact file from a job |
 | `download_job_log` | Download a log file for a specific job |
 | `edit_epic` | Updates an existing GitLab epic |
 | `edit_issue` | Updates an existing GitLab issue. You can modify the issue's title, description, and metadata, and close/reopen issues. |
+| `edit_merge_request` | Update a merge request, including its title, description, reviewers, labels or state |
 | `get_epic_links` | GetEpicLinks gets all child epics of an epic |
 | `get_group` | Fetches information about a GitLab group |
 | `get_issues_closed_on_merge` | Get all the issues that would be closed by merging the provided merge request |
@@ -248,6 +249,7 @@ You can provide these environment variables in one of two ways:
 | `list_user_todos` | Get all todos for the current user, with optional filtering by state (pending, done) and a limit on the number returned (default 100). |
 | `retry_job` | Retry a single job of a project |
 | `retry_pipeline` | Retry all failed jobs in a pipeline |
+| `search` | Search GitLab resources globally or within a group or project |
 | `set_user_status` | Set the current user's status |
 | `trigger_manual_job` | Trigger a manual job for a project |
 | `update_snippet` | Update an existing snippet |
