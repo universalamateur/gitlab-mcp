@@ -2,17 +2,27 @@
 
 ![Project logo](./logo.png)
 
-[Lead repository on GitLab](https://gitlab.com/universalamateur1/gitlab-mcp)
+This is Falko Sieverding’s contribution fork of [GitLab MCP](https://gitlab.com/fforster/gitlab-mcp), an MCP server for GitLab maintained by Florian Forster and contributors.
 
-A Model Context Protocol (MCP) server for GitLab, enabling Claude to interact directly with your GitLab instance.
+## What I contributed
+
+| What you can do from an MCP client | Upstream merge request | First upstream release |
+| --- | --- | --- |
+| Search across GitLab or narrow the search to a group or project | [!253](https://gitlab.com/fforster/gitlab-mcp/-/merge_requests/253) | [v1.34.0](https://gitlab.com/fforster/gitlab-mcp/-/releases/v1.34.0) |
+| List, inspect, create, retry and cancel pipelines | [!254](https://gitlab.com/fforster/gitlab-mcp/-/merge_requests/254) | [v1.35.0](https://gitlab.com/fforster/gitlab-mcp/-/releases/v1.35.0) |
+| Manage project and group labels | [!255](https://gitlab.com/fforster/gitlab-mcp/-/merge_requests/255) | [v1.38.0](https://gitlab.com/fforster/gitlab-mcp/-/releases/v1.38.0) |
+
+This fork’s `main` branch includes search and pipeline management. For labels, use [upstream releases](https://gitlab.com/fforster/gitlab-mcp/-/releases) from v1.38.0 onwards.
+
+Follow the [upstream installation instructions](https://gitlab.com/fforster/gitlab-mcp/-/blob/main/README.md#installation) for the current server. Please report problems in the [upstream issue tracker](https://gitlab.com/fforster/gitlab-mcp/-/issues).
 
 > [!warning]
 > ⚠️ This is an unofficial project.
 > It is not endorsed or supported by GitLab Inc. and is not recommended for use in production environments.
 
-## :speech_balloon: Feedback
+---
 
-Please provide feedback in https://gitlab.com/gitlab-org/ux-research/-/issues/3495, or (if you don't have access) open a new issue at https://gitlab.com/fforster/gitlab-mcp/-/issues.
+The documentation below describes the snapshot in this fork.
 
 ## Overview
 
@@ -29,41 +39,7 @@ GitLab MCP implements the [Model Context Protocol](https://github.com/anthropics
 
 ## Installation
 
-### Option 1: Install from Homebrew
-
-This is the simplest way to install *gitlab-mcp* when you're on Mac.
-
-```sh
-# Add the gitlab-mcp tap repository
-brew tap fforster/gitlab-mcp https://gitlab.com/fforster/homebrew-gitlab-mcp.git
-
-# Install gitlab-mcp
-brew install gitlab-mcp
-```
-
-### Option 2: Download Precompiled Binaries
-
-The [GitLab Releases](https://gitlab.com/fforster/gitlab-mcp/-/releases) page contains pre-built binaries for Linux, Mac OS, and Windows, for x86_64 and ARM64 architectures.
-
-Download the appropriate `.tar.gz` file, extract it, and you will find the binary in the extracted directory.
-The binary does not depend on any other files.
-
-### Option 3: Build from source
-
-This is recommended if you plan on contributing features or bug fixes to *gitlab-mcp*.
-
-1. Clone this repository
-2. Build the binary with `go build`, this creates `gitlab-mcp` in the current directory.
-   Use `-o <path>` to chose a different filename (or directory).
-
-### Option 4: Docker
-
-A pre-built Docker image is available:
-
-```bash
-# Use with gitlab.com (default)
-docker run -i -e GITLAB_TOKEN=your_gitlab_token registry.gitlab.com/fforster/gitlab-mcp:latest
-```
+See [Installation in the upstream README](https://gitlab.com/fforster/gitlab-mcp/-/blob/main/README.md#installation) for Homebrew, binaries, source builds and Docker.
 
 ## Authentication
 
