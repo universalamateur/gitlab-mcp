@@ -2,17 +2,27 @@
 
 ![Project logo](./logo.png)
 
-[Lead repository on GitLab](https://gitlab.com/universalamateur1/gitlab-mcp)
+I used this fork to contribute search, pipeline management and label management to [GitLab MCP](https://gitlab.com/fforster/gitlab-mcp), an open-source Model Context Protocol server maintained by Florian Forster and contributors.
 
-A Model Context Protocol (MCP) server for GitLab, enabling Claude to interact directly with your GitLab instance.
+## What I contributed
+
+| What you can do from an MCP client | Upstream merge request | First upstream release |
+| --- | --- | --- |
+| Search across GitLab or narrow the search to a group or project | [!253](https://gitlab.com/fforster/gitlab-mcp/-/merge_requests/253) | [v1.34.0](https://gitlab.com/fforster/gitlab-mcp/-/releases/v1.34.0) |
+| List, inspect, create, retry and cancel pipelines | [!254](https://gitlab.com/fforster/gitlab-mcp/-/merge_requests/254) | [v1.35.0](https://gitlab.com/fforster/gitlab-mcp/-/releases/v1.35.0) |
+| Manage project and group labels | [!255](https://gitlab.com/fforster/gitlab-mcp/-/merge_requests/255) | [v1.38.0](https://gitlab.com/fforster/gitlab-mcp/-/releases/v1.38.0) |
+
+This fork’s `main` branch includes search and pipeline management. For labels, use [upstream releases](https://gitlab.com/fforster/gitlab-mcp/-/releases) from v1.38.0 onwards.
+
+To find or report a problem, open [Work items in the upstream project](https://gitlab.com/fforster/gitlab-mcp/-/work_items).
 
 > [!warning]
 > ⚠️ This is an unofficial project.
 > It is not endorsed or supported by GitLab Inc. and is not recommended for use in production environments.
 
-## :speech_balloon: Feedback
+---
 
-Please provide feedback in https://gitlab.com/gitlab-org/ux-research/-/issues/3495, or (if you don't have access) open a new issue at https://gitlab.com/fforster/gitlab-mcp/-/issues.
+The documentation below describes the snapshot in this fork.
 
 ## Overview
 
@@ -29,41 +39,7 @@ GitLab MCP implements the [Model Context Protocol](https://github.com/anthropics
 
 ## Installation
 
-### Option 1: Install from Homebrew
-
-This is the simplest way to install *gitlab-mcp* when you're on Mac.
-
-```sh
-# Add the gitlab-mcp tap repository
-brew tap fforster/gitlab-mcp https://gitlab.com/fforster/homebrew-gitlab-mcp.git
-
-# Install gitlab-mcp
-brew install gitlab-mcp
-```
-
-### Option 2: Download Precompiled Binaries
-
-The [GitLab Releases](https://gitlab.com/fforster/gitlab-mcp/-/releases) page contains pre-built binaries for Linux, Mac OS, and Windows, for x86_64 and ARM64 architectures.
-
-Download the appropriate `.tar.gz` file, extract it, and you will find the binary in the extracted directory.
-The binary does not depend on any other files.
-
-### Option 3: Build from source
-
-This is recommended if you plan on contributing features or bug fixes to *gitlab-mcp*.
-
-1. Clone this repository
-2. Build the binary with `go build`, this creates `gitlab-mcp` in the current directory.
-   Use `-o <path>` to chose a different filename (or directory).
-
-### Option 4: Docker
-
-A pre-built Docker image is available:
-
-```bash
-# Use with gitlab.com (default)
-docker run -i -e GITLAB_TOKEN=your_gitlab_token registry.gitlab.com/fforster/gitlab-mcp:latest
-```
+See [Installation in the upstream README](https://gitlab.com/fforster/gitlab-mcp/-/blob/main/README.md#installation) for Homebrew, binaries, source builds and Docker.
 
 ## Authentication
 
@@ -116,7 +92,7 @@ To use the GitLab MCP server with Claude Desktop, add the following to your Clau
 {
   "mcpServers": {
     "GitLab": {
-      "command": "/opt/homebrew/bin/gitlab-mcp",
+      "command": "/opt/homebrew/bin/gitlab-mcp"
     }
   }
 }
@@ -135,7 +111,7 @@ To use the GitLab MCP server with Claude Desktop, add the following to your Clau
         "--rm",
         "--pull=always",
         "-e", "GITLAB_TOKEN",
-        "registry.gitlab.com/fforster/gitlab-mcp:latest",
+        "registry.gitlab.com/fforster/gitlab-mcp:latest"
       ],
       "env": {
         "GITLAB_TOKEN": "your_gitlab_token"
@@ -144,9 +120,6 @@ To use the GitLab MCP server with Claude Desktop, add the following to your Clau
   }
 }
 ```
-
-> [!note]
-> Remove the `--base-url` argument to use the default `gitlab.com` instance.
 
 **Explanation:**
 
@@ -214,8 +187,10 @@ You can provide these environment variables in one of two ways:
 | `cancel_pipeline` | Cancel a running pipeline |
 | `complete_all_todo_items` | Marks all pending todo items for the current user as done |
 | `complete_todo_item` | Marks a single pending todo item as done |
+| `create_commit` | Create a commit that adds, updates, moves or deletes files |
 | `create_epic` | Creates a new GitLab epic |
 | `create_issue` | Creates a new GitLab issue |
+| `create_merge_request` | Open a merge request from an existing branch |
 | `create_pipeline` | Create a new pipeline for a branch or tag, optionally with variables |
 | `create_snippet` | Create a new snippet |
 | `delete_snippet` | Delete a snippet |
@@ -224,11 +199,13 @@ You can provide these environment variables in one of two ways:
 | `discussion_list` | Lists all discussions for a GitLab resource |
 | `discussion_modify_note` | Modifies an existing note in a discussion thread |
 | `discussion_new` | Creates a new discussion thread on a GitLab resource |
+| `discussion_new_with_position` | Start a discussion on a specific line in a merge request diff |
 | `discussion_resolve` | Resolves or unresolves a discussion thread in a merge request |
 | `download_job_artifacts_file` | Download a single artifact file from a job |
 | `download_job_log` | Download a log file for a specific job |
 | `edit_epic` | Updates an existing GitLab epic |
 | `edit_issue` | Updates an existing GitLab issue. You can modify the issue's title, description, and metadata, and close/reopen issues. |
+| `edit_merge_request` | Update a merge request, including its title, description, reviewers, labels or state |
 | `get_epic_links` | GetEpicLinks gets all child epics of an epic |
 | `get_group` | Fetches information about a GitLab group |
 | `get_issues_closed_on_merge` | Get all the issues that would be closed by merging the provided merge request |
@@ -272,6 +249,7 @@ You can provide these environment variables in one of two ways:
 | `list_user_todos` | Get all todos for the current user, with optional filtering by state (pending, done) and a limit on the number returned (default 100). |
 | `retry_job` | Retry a single job of a project |
 | `retry_pipeline` | Retry all failed jobs in a pipeline |
+| `search` | Search GitLab resources globally or within a group or project |
 | `set_user_status` | Set the current user's status |
 | `trigger_manual_job` | Trigger a manual job for a project |
 | `update_snippet` | Update an existing snippet |
