@@ -14,7 +14,7 @@ This is Falko Sieverding’s contribution fork of [GitLab MCP](https://gitlab.co
 
 This fork’s `main` branch includes search and pipeline management. For labels, use [upstream releases](https://gitlab.com/fforster/gitlab-mcp/-/releases) from v1.38.0 onwards.
 
-Follow the [upstream installation instructions](https://gitlab.com/fforster/gitlab-mcp/-/blob/main/README.md#installation) for the current server. Please report problems in the [upstream issue tracker](https://gitlab.com/fforster/gitlab-mcp/-/issues).
+Follow the [upstream installation instructions](https://gitlab.com/fforster/gitlab-mcp/-/blob/main/README.md#installation) for the current server. To find or report a problem, open [Work items in the upstream project](https://gitlab.com/fforster/gitlab-mcp/-/work_items).
 
 > [!warning]
 > ⚠️ This is an unofficial project.
